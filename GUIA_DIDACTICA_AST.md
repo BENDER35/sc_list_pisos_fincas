@@ -1,0 +1,65 @@
+# Guía didáctica: sc-list-pisos-fincas
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Oxetivu
+
+Aprender a usar `pisos_fincas/cli.py` pasu a pasu, entender cada opción y comprobar el resultáu.
+
+## Antes d’empezar
+
+Consultor local de pisos y fincas que, a partir de un catálogo de portales inmobiliarios y de un JSON de anuncios, permite añadir una provincia, localidad o calle y listar todos los pisos que coinciden. También genera les URLs de búsqueda de cada web configurada.
+
+## Pasu 1. Preparar l’entornu
+
+```bash
+git clone https://github.com/BENDER35/sc_list_pisos_fincas.git
+cd sc_list_pisos_fincas
+chmod +x pisos_fincas/cli.py
+```
+
+## Pasu 2. Probar de forma segura
+
+Executa primero l’ayuda o’l modo simulación (si esiste) y llee la salida:
+
+```bash
+./pisos_fincas/cli.py --help
+```
+
+## Pasu 3. Executar un casu real
+
+```bash
+git clone https://github.com/BENDER35/sc_list_pisos_fincas.git
+cd sc_list_pisos_fincas
+python3 -m pisos_fincas list --localidad "Alcalá de Henares" --calle Mayor
+sudo apt install ./sc-list-pisos-fincas_0.1.0_all.deb
+pisos-fincas stats
+```
+
+## Pasu 4. Comprobar
+
+- Mira los ficheros xeneraos y la salida de terminal.
+- Usa `git status` pa confirmar que nun hai cambeos inesperaos.
+- Si da fallu, vuelve executar con `--help` y revisa los requisitos.
+
+## Exercicios
+
+1. Executa el script con cada opción principal y anota les diferencies.
+2. Cambia un parámetru y esplica cómo cambia’l resultáu.
+3. Restaura l’estáu inicial con `git checkout -- .`.
+
+## Problemes habituales
+
+| Síntoma | Aición |
+|---|---|
+| `Permission denied` | `chmod +x pisos_fincas/cli.py` |
+| Falta un módulu de Python | `python3 -m pip install <módulu>` |
+| L’espeyu nun sincroniza | Comprueba los secretos `GITLAB_TOKEN` / `GH_TOKEN` |
+
+## Glosariu
+
+- **script**: ficheru con instrucciones pa automatizar una xera.
+- **espeyu**: copia idéntica del repositoriu n’otra plataforma.
+- **dry-run**: simulación que nun cambia nada.
+
+Pa más contestu: Consultor local de pisos y fincas que, a partir de un catálogo de portales inmobiliarios y de un JSON de anuncios, permite añadir una provincia, localidad o calle y listar todos los pisos que coinciden. También genera las URLs de búsqueda de cada web configurada..

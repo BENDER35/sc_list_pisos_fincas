@@ -1,0 +1,61 @@
+# sc-list-pisos-fincas
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentation available in Spanish, English and Asturian (bable).
+
+## Description
+
+Consultor local de pisos y fincas que, a partir de un catálogo de portales inmobiliarios y de un JSON de anuncios, permite añadir una provincia, localidad o calle y listar todos los pisos que coinciden. También genera las URLs de búsqueda de cada web configurada.
+
+## Main files
+
+- `pisos_fincas/cli.py`
+- `pisos_fincas/core.py`
+- `pisos_fincas/version.py`
+- `pisos_fincas/web.py`
+- `scripts/build_release.sh`
+- `scripts/mirror_to_github.sh`
+- `scripts/mirror_to_gitlab.sh`
+- `scripts/verify.sh`
+- `tests/test_pisos_fincas.py`
+
+
+## Requirements
+
+- Git and a Bash terminal (Linux, macOS or WSL).
+- Python 3 or PowerShell depending on the script.
+- Execute permission: `chmod +x *.sh`.
+
+## Installation
+
+```bash
+git clone https://github.com/BENDER35/sc_list_pisos_fincas.git
+cd sc_list_pisos_fincas
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usage
+
+```bash
+git clone https://github.com/BENDER35/sc_list_pisos_fincas.git
+cd sc_list_pisos_fincas
+python3 -m pisos_fincas list --localidad "Alcalá de Henares" --calle Mayor
+sudo apt install ./sc-list-pisos-fincas_0.1.0_all.deb
+pisos-fincas stats
+```
+
+Run `--help` to see the actual options.
+
+## Automatic mirror
+
+Bidirectional synchronization GitHub ↔ GitLab using GitHub Actions and GitLab CI. Tokens are stored as secrets (`GITLAB_TOKEN` on GitHub, `GH_TOKEN` on GitLab).
+
+- GitHub: `BENDER35/sc_list_pisos_fincas`
+- GitLab: `BENDER_5000/sc_list_pisos_fincas`
+
+To force a manual sync, run `scripts/mirror-to-gitlab.sh` or `scripts/mirror-to-github.sh`.
+
+## License
+
+See the `LICENSE` file in the repository.
