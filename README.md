@@ -1,4 +1,9 @@
-# sc-list-pisos-fincas
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_list_pisos_fincas
+- GitLab: https://gitlab.com/BENDER_5000/sc_list_pisos_fincas
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 Consultor local de **pisos y fincas** que, a partir de un catálogo de portales inmobiliarios y de un JSON de anuncios, permite **añadir una provincia, localidad o calle y listar todos los pisos** que coinciden. También genera las URLs de búsqueda de cada web configurada.
 
