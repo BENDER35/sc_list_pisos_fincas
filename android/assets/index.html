@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pisos y Fincas</title>
+<style>
+:root{--bg:#0f1720;--card:#18222e;--line:#26374a;--txt:#e8eef5;--mut:#9fb0c3;--acc:#4fb3ff;--ok:#3ddc97}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:18px 16px 8px}h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+main{padding:10px 16px 90px}.filters{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:10px 0}
+.filters input,.filters select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt)}
+.wide{grid-column:1/-1}.row{display:flex;gap:8px}.row>*{flex:1}
+button{padding:11px 14px;border:0;border-radius:10px;background:var(--acc);color:#04121f;font-weight:700}
+button.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:16px}.price{color:var(--ok);font-weight:800;font-size:18px}
+.meta{color:var(--mut);font-size:13px}.links{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.links a,.links button{padding:8px 10px;font-size:13px;border-radius:9px;text-decoration:none;background:#213247;color:var(--txt);border:0}
+.count{color:var(--mut);font-size:13px;margin:6px 0}.empty{color:var(--mut);text-align:center;padding:30px}
+.webs{display:none}.webs.on{display:block}
+footer{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:#0b1118cc;backdrop-filter:blur(8px);border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏠 Pisos y Fincas</h1>
+  <p>Catálogo local sin conexión · consulta por provincia, localidad o calle</p>
+</header>
+<main>
+  <div class="filters">
+    <input id="prov" placeholder="Provincia (ej. Madrid)">
+    <input id="loc" placeholder="Localidad (ej. Alcalá)">
+    <input id="calle" class="wide" placeholder="Calle (ej. Mayor)">
+    <select id="op"><option value="">Venta y alquiler</option><option value="venta">Venta</option><option value="alquiler">Alquiler</option></select>
+    <select id="orden"><option value="precio">Orden: precio</option><option value="m2">Orden: m²</option><option value="localidad">Orden: localidad</option></select>
+    <div class="row wide"><button onclick="buscar()">Buscar</button><button class="ghost" onclick="limpiar()">Limpiar</button></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+  <div id="webs" class="webs"><h2>Portales</h2><div id="weblist"></div></div>
+</main>
+<footer>Datos de ejemplo locales · <a href="#" onclick="toggleWebs();return false" style="color:var(--acc)">Ver portales</a> · <a href="#" onclick="termux();return false" style="color:var(--acc)">Abrir en Termux</a></footer>
+<script src="data.js"></script>
+<script>
+const norm=s=>(s||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function limpiarCalle(s){return norm(s).replace(/^(calle|avda\.?|avenida|plaza|pza\.?|carrer|passeig)\b/,'').replace(/[,\s]+\d+.*$/,'').trim()}
+let filtro={};
+function buscar(){
+  const p=norm(prov.value),l=norm(loc.value),c=limpiarCalle(calle.value),o=op.value,orden=ordenSel.value;
+  let r=PISOS.filter(a=>{
+    if(p && !norm(a.provincia).includes(p)) return false;
+    if(l && !norm(a.localidad).includes(l)) return false;
+    if(c && !norm(a.calle).includes(c)) return false;
+    if(o && norm(a.operacion)!==norm(o)) return false;
+    return true;
+  });
+  const key={precio:a=>[+a.precio||0,norm(a.localidad)],m2:a=>[+a.m2||0,norm(a.localidad)],localidad:a=>[norm(a.localidad),norm(a.calle)]}[orden||'precio'];
+  r.sort((a,b)=>{const x=key(a),y=key(b);return x[0]<y[0]?-1:x[0]>y[0]?1:String(x[1]).localeCompare(String(y[1]))});
+  count.textContent=r.length+' anuncio(s)';
+  list.innerHTML=r.length?r.map(a=>`<div class="card"><h3>${esc(a.localidad)} · ${esc(a.provincia)}</h3>
+    <div class="meta">${esc(a.calle)} · ${esc(a.portal)} · ${esc(a.operacion)}</div>
+    <div class="price">${a.precio?Number(a.precio).toLocaleString('es-ES')+' €':'Precio no indicado'}</div>
+    <div class="meta">${a.habitaciones?a.habitaciones+' hab · ':''}${a.m2?a.m2+' m²':'—'}</div>
+    ${a.notas?`<div class="meta">${esc(a.notas)}</div>`:''}
+    <div class="links">${a.url?`<a href="#" onclick="abrir('${escAttr(a.url)}');return false">Ver anuncio</a>`:''}<button onclick="copiar('${escAttr(a.localidad)} ${escAttr(a.calle)}')">Copiar dirección</button></div></div>`).join(''):'<div class="empty">Sin resultados. Prueba con otros filtros.</div>';
+}
+function esc(s){return (s??'').toString().replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function escAttr(s){return esc(s).replace(/'/g,'&#39;')}
+function abrir(u){if(window.AndroidBridge)AndroidBridge.openUrl(u);else window.open(u,'_blank')}
+function copiar(t){navigator.clipboard?.writeText(t);alert('Copiado: '+t)}
+function termux(){if(window.AndroidBridge)AndroidBridge.runInTermux(AndroidBridge.termuxCommand());else alert(AndroidBridge?AndroidBridge.termuxCommand():'Abre el proyecto en Termux')}
+function toggleWebs(){webs.classList.toggle('on')}
+const prov=document.getElementById('prov'),loc=document.getElementById('loc'),calle=document.getElementById('calle'),op=document.getElementById('op'),ordenSel=document.getElementById('orden'),count=document.getElementById('count'),list=document.getElementById('list'),webs=document.getElementById('webs');
+weblist.innerHTML=(WEBS.webs||[]).map(w=>`<div class="card"><h3>${esc(w.nombre)}</h3><div class="meta">${esc(w.tipo||'')} · ${esc(w.cobertura||'')}</div><div class="links"><a href="#" onclick="abrir('${escAttr(w.url)}');return false">Abrir</a></div></div>`).join('');
+['prov','loc','calle','op','orden'].forEach(id=>document.getElementById(id).addEventListener('input',buscar));
+buscar();
+</script>
+</body>
+</html>
