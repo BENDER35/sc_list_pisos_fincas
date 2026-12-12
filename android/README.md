@@ -1,19 +1,8 @@
-# Android (GUI)
+# Android (GUI + Termux) — Ver todos los anuncios
 
-Aplicación Android nativa (WebView + JavaScript) que permite consultar el catálogo local de pisos y fincas sin conexión.
+GUI Android (WebView) con puente a **Termux** (`com.termux.RUN_COMMAND`).
 
-- Paquete: `com.bender35.sclistpisosfincas`
-- SDK mínimo: 24 (Android 7)
-- Datos: se generan desde `data/pisos.json` y `data/webs.json`
-- Compilación: `bash android/build.sh` (requiere Android SDK build-tools 35.0.0 y JDK 17+)
-
-También incluye integración con **Termux**: el botón de consola abre la app en Termux si está instalada.
-
-## Compilar
-
-```bash
-export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
-bash android/build.sh
-```
-
-El APK queda en `android/build/sc-list-pisos-fincas.apk`.
+- Paquete: `com.bender35.sclistpisosfincas` · SDK mínimo 24 · target 35
+- Compilar: `bash android/build.sh` (build-tools 35.0.0 + JDK 21) → `android/sc-list-pisos-fincas.apk`
+- CLI Termux: `bash termux/sc-list-pisos-fincas.sh`
+- Programa detectado: Python (module) `pisos_fincas (__main__.py)`

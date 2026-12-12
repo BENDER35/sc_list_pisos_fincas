@@ -11,6 +11,8 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private static final String REPO = "BENDER35/sc_list_pisos_fincas";
+    private static final String SCRIPT = "termux/sc-list-pisos-fincas.sh";
 
     @Override
     protected void onCreate(Bundle state) {
@@ -29,10 +31,15 @@ public class MainActivity extends Activity {
     public class Bridge {
         @JavascriptInterface
         public void openUrl(String url) {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-            } catch (Exception ignored) {
-            }
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) {}
+        }
+
+        @JavascriptInterface
+        public String termuxCommand() {
+            String name = REPO.substring(REPO.lastIndexOf('/') + 1);
+            return "pkg install -y python git findutils && cd ~ && " +
+                   "(cd " + name + " 2>/dev/null && git pull || git clone https://github.com/" + REPO + ".git) && " +
+                   "cd " + name + " && bash " + SCRIPT;
         }
 
         @JavascriptInterface
@@ -46,15 +53,7 @@ public class MainActivity extends Activity {
                 i.putExtra("com.termux.RUN_COMMAND_WORKDIR", "/data/data/com.termux/files/home");
                 i.putExtra("com.termux.RUN_COMMAND_BACKGROUND", false);
                 startService(i);
-            } catch (Exception ignored) {
-            }
-        }
-
-        @JavascriptInterface
-        public String termuxCommand() {
-            return "pkg install -y python git && cd ~ && " +
-                   "git clone https://github.com/BENDER35/sc_list_pisos_fincas.git && " +
-                   "cd sc_list_pisos_fincas && bash termux/sc-list-pisos-fincas.sh";
+            } catch (Exception ignored) {}
         }
     }
 }
